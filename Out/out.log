@@ -1,0 +1,192 @@
+ reading: build/dependencies/sato_coeff_data/Neut.csv
+ number energies           71
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Prot.csv
+ number energies           36
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Deut.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Trit.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Heli.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Alph.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Li07.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Be09.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/B_11.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/C_12.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/N_14.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/O_16.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/F_19.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Ne20.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Na23.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Mg24.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Al27.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Si28.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/P_31.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/S_32.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Cl35.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Ar40.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/K_39.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Ca40.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Sc45.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Ti48.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/V_51.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Cr52.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Mn55.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Fe56.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Co59.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+ reading: build/dependencies/sato_coeff_data/Ni59.csv
+ number energies           24
+ reading D
+ reading H
+ reading Y
+Creating the file CD_D_EPOG.dat
+Creating the file CD_H_EPOG.dat
+Creating the file CD_Y_EPOG.dat
+ind, gender, Organ, gender Organ =    1 Male   Red bone marrow                Female Red bone marrow               
+ind, gender, Organ, gender Organ =    2 Male   Breast                         Female Breast                        
+ind, gender, Organ, gender Organ =    3 Male   Colon                          Female Colon                         
+ind, gender, Organ, gender Organ =    4 Male   Lungs                          Female Lungs                         
+ind, gender, Organ, gender Organ =    5 Male   Stomach                        Female Stomach                       
+ind, gender, Organ, gender Organ =    6 Male   Gonads                         Female Gonads                        
+ind, gender, Organ, gender Organ =    7 Male   Liver                          Female Liver                         
+ind, gender, Organ, gender Organ =    8 Male   Oesophagus                     Female Oesophagus                    
+ind, gender, Organ, gender Organ =    9 Male   Thyroid                        Female Thyroid                       
+ind, gender, Organ, gender Organ =   10 Male   Urinary bladder                Female Urinary bladder               
+ind, gender, Organ, gender Organ =   11 Male   Endosteum                      Female Endosteum                     
+ind, gender, Organ, gender Organ =   12 Male   Brain                          Female Brain                         
+ind, gender, Organ, gender Organ =   13 Male   Salibary                       Female Salibary                      
+ind, gender, Organ, gender Organ =   14 Male   Skin                           Female Skin                          
+ind, gender, Organ, gender Organ =   15 Male   Remainder tissues              Female Remainder tissues             
+ind, gender, Organ, gender Organ =   16 Male   Adrenals                       Female Adrenals                      
+ind, gender, Organ, gender Organ =   17 Male   Extrathoracic region           Female Extrathoracic region          
+ind, gender, Organ, gender Organ =   18 Male   Gall bladder                   Female Gall bladder                  
+ind, gender, Organ, gender Organ =   19 Male   Heart                          Female Heart                         
+ind, gender, Organ, gender Organ =   20 Male   Kidneys                        Female Kidneys                       
+ind, gender, Organ, gender Organ =   21 Male   Lymphatic nodes                Female Lymphatic nodes               
+ind, gender, Organ, gender Organ =   22 Male   Muscle                         Female Muscle                        
+ind, gender, Organ, gender Organ =   23 Male   Oral mucosa                    Female Oral mucosa                   
+ind, gender, Organ, gender Organ =   24 Male   Pancreas                       Female Pancreas                      
+ind, gender, Organ, gender Organ =   25 Male   Prostate                       Female Uterus&cervix                 
+ind, gender, Organ, gender Organ =   26 Male   Small intestine                Female Small intestine               
+ind, gender, Organ, gender Organ =   27 Male   Spleen                         Female Spleen                        
+ind, gender, Organ, gender Organ =   28 Male   Thymus                         Female Thymus                        
+ Test passed.

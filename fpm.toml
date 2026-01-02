@@ -1,0 +1,18 @@
+name = "read_coeff"
+version = "0.0.1"
+license = "FREE"
+author = ["Robert Singleterry"]
+maintainer = "robert.c.singleterry@gmail.com"
+copyright = "2024 Robert Singleterry"
+
+[dependencies]
+kind_parameters  = { git = "git@gitlab.larc.nasa.gov:singleterry/kind_parameters.git"  }
+statistical_math = { git = "git@gitlab.larc.nasa.gov:singleterry/statistical_math.git" }
+strings          = { git = "git@gitlab.larc.nasa.gov:singleterry/strings.git"          }
+
+[[test]]
+name = "test"
+source-dir = "test"
+main = "test.f90"
+[dev-dependencies]
+sato_coeff_data  = { git = "git@gitlab.larc.nasa.gov:singleterry/sato_coeff_data.git"  }
