@@ -1,12 +1,16 @@
 Module coeff_data_mod
 !
+!****************************************************************************************************
 ! Notes: The data in the csv files limits the std to 1 decimal place!!!!
+!****************************************************************************************************
 !
+!****************************************************************************************************
 ! Units of data:
 !   Energy - MeV
 !   D - pGy*cm^2  (10^{-12} Gy)
 !   H - pSv*cm^2  (Q(L): 10^{-12} Sv)
 !   Y - pSv*cm^2  (Q(y): 10^{-12} Sv)
+!****************************************************************************************************
 !
   Use kind_parameters_mod
   Use statistical_math_data_mod
@@ -15,6 +19,10 @@ Module coeff_data_mod
 !
   Private
   Public Coeff_Data
+!
+!****************************************************************************************************
+! Constants needed for the Sato Data and some indexes
+!****************************************************************************************************
 !
   Integer(KIND=ikind), Parameter :: CD_MALE                 =   1_ikind
   Integer(KIND=ikind), Parameter :: CD_FEMALE               =   2_ikind
@@ -25,11 +33,18 @@ Module coeff_data_mod
   Integer(KIND=ikind), Parameter :: OLEN                    =  64_ikind
   Integer(KIND=ikind), Parameter :: PLEN                    =   4_ikind
 !
+!****************************************************************************************************
+! Data Container
+!****************************************************************************************************
+!
   Type Coeff_Data
+!
      Private
-     Integer(KIND=ikind), Dimension(CD_NUMBER_PARTICLES)                        :: number_energies
-     Real(KIND=rkind),    Dimension(CD_MAX_NUMBER_ENERGIES,CD_NUMBER_PARTICLES) :: Energy
-     Type ( Statistical_Math_Data_4 )                                           :: D, H, Y
+!
+     Integer(KIND=ikind), Allocatable, Dimension(:  ) :: number_energies
+     Real(KIND=rkind),    Allocatable, Dimension(:,:) :: Energy
+     Type ( Statistical_Math_Data_4 )                 :: D, H, Y
+!
   Contains
 !
      Procedure, Public  :: Get_Coeff_Data
@@ -37,8 +52,7 @@ Module coeff_data_mod
      Procedure, Public  :: get_Particle_Index, get_Organ_Index, get_Male_Index, get_Female_Index
      Procedure, Public  :: get_Particle_Name,  get_Organ_Name,  get_Gender_Name
      Procedure, Public  :: get_Number_Genders, get_Number_Organs, get_Number_Particles
-     Procedure, Public  :: get_MAX_Number_Energies
-     Procedure, Public  :: get_Number_Energies
+     Procedure, Public  :: get_MAX_Number_Energies, get_Number_Energies
 !
      Procedure, Private ::               get_Energy_element
      Generic,   Public  :: get_Energy => get_Energy_element
@@ -70,7 +84,9 @@ Module coeff_data_mod
 !
   Interface
 !
+!****************************************************************************************************
 ! Read the Sato coeffs for turning F4 MCNP fluxes (and other MC fluxes) to D (dose), H (dose equivalent), and Y (lineal energy)
+!****************************************************************************************************
 !
      Module Subroutine Get_Coeff_Data ( CD, dir, debug )
        Implicit None
@@ -79,7 +95,9 @@ Module coeff_data_mod
        Logical,              Intent(in)  :: debug
      End Subroutine Get_Coeff_Data
 !
+!****************************************************************************************************
 ! Get array indexes
+!****************************************************************************************************
 !
     Module Function get_Particle_Index ( CD, ZAID, FILE ) Result ( pidx )
        Implicit None
@@ -108,7 +126,9 @@ Module coeff_data_mod
        Integer(KIND=ikind)              :: pidx
      End Function get_Female_Index
 !
+!****************************************************************************************************
 ! Get proper names for each items
+!****************************************************************************************************
 !
      Module Function get_Particle_Name ( CD, pidx ) Result ( name )
        Implicit None
@@ -131,7 +151,9 @@ Module coeff_data_mod
        Character(LEN=6)                 :: name
      End Function get_Gender_Name
 !
+!****************************************************************************************************
 ! Get the numbers of items in an array dimension
+!****************************************************************************************************
 !
      Module Function get_Number_Genders ( CD ) Result ( num )
        Implicit None
@@ -151,7 +173,9 @@ Module coeff_data_mod
        Integer(KIND=ikind)              :: num
      End Function get_Number_Particles
 !
+!****************************************************************************************************
 ! Get the number of energies by max and by particle
+!****************************************************************************************************
 !
      Module Function get_MAX_Number_Energies ( CD ) Result ( num )
        Implicit None
@@ -166,7 +190,9 @@ Module coeff_data_mod
        Integer(KIND=ikind)              :: num
      End Function get_Number_Energies
 !
+!****************************************************************************************************
 ! Get the energy element
+!****************************************************************************************************
 !
      Module Function get_Energy_element ( CD, energy, particle ) Result ( E )
        Implicit None
@@ -175,7 +201,9 @@ Module coeff_data_mod
        Real(KIND=rkind)                 :: E
      End Function get_Energy_element
 !
+!****************************************************************************************************
 ! Get the actual D, H, and Y by element
+!****************************************************************************************************
 !
      Module Function get_D_Mean_element ( CD, energy, particle, organ, gender ) Result ( mean )
        Implicit None
@@ -219,7 +247,9 @@ Module coeff_data_mod
        Real(KIND=rkind)                 :: std
      End Function get_Y_STD_element
 !
+!****************************************************************************************************
 ! Get the actual D, H, and Y by array
+!****************************************************************************************************
 !
      Module Function get_D_Mean_array ( CD ) Result ( mean )
        Implicit None
@@ -257,7 +287,31 @@ Module coeff_data_mod
        Real(KIND=rkind), Allocatable, Dimension(:,:,:,:) :: std
      End Function get_Y_STD_array
 !
+!****************************************************************************************************
+! Get the actual D, H, and Y by statical_math_data_4
+!****************************************************************************************************
+!
+     Module Function get_D ( CD ) Result ( data )
+       Implicit None
+       Class ( Coeff_Data ), Intent(in)  :: CD
+       Type ( Statistical_Math_Data_4 )  :: data
+     End Function get_D
+!
+     Module Function get_H ( CD ) Result ( data )
+       Implicit None
+       Class ( Coeff_Data ), Intent(in)  :: CD
+       Type ( Statistical_Math_Data_4 )  :: data
+     End Function get_H
+!
+     Module Function get_Y ( CD ) Result ( data )
+       Implicit None
+       Class ( Coeff_Data ), Intent(in)  :: CD
+       Type ( Statistical_Math_Data_4 )  :: data
+     End Function get_Y
+!
+!****************************************************************************************************
 ! Get the D reduce summation
+!****************************************************************************************************
 !
      Module Function get_D_Reduce_E ( CD ) Result ( data )
        Implicit None
@@ -295,7 +349,9 @@ Module coeff_data_mod
        Type ( Statistical_Math_Data_1 ) :: data
      End Function get_D_Reduce_EPO
 !
+!****************************************************************************************************
 ! Get the H reduce summation
+!****************************************************************************************************
 !
      Module Function get_H_Reduce_E ( CD ) Result ( data )
        Implicit None
@@ -333,7 +389,9 @@ Module coeff_data_mod
        Type ( Statistical_Math_Data_1 ) :: data
      End Function get_H_Reduce_EPO
 !
+!****************************************************************************************************
 ! Get the Y reduce summation
+!****************************************************************************************************
 !
      Module Function get_Y_Reduce_E ( CD ) Result ( data )
        Implicit None
@@ -371,29 +429,17 @@ Module coeff_data_mod
        Type ( Statistical_Math_Data_1 ) :: data
      End Function get_Y_Reduce_EPO
 !
-! Get the actual D, H, and Y by statical_math_data_4
-!
-     Module Function get_D ( CD ) Result ( data )
-       Implicit None
-       Class ( Coeff_Data ), Intent(in)  :: CD
-       Type ( Statistical_Math_Data_4 )  :: data
-     End Function get_D
-!
-     Module Function get_H ( CD ) Result ( data )
-       Implicit None
-       Class ( Coeff_Data ), Intent(in)  :: CD
-       Type ( Statistical_Math_Data_4 )  :: data
-     End Function get_H
-!
-     Module Function get_Y ( CD ) Result ( data )
-       Implicit None
-       Class ( Coeff_Data ), Intent(in)  :: CD
-       Type ( Statistical_Math_Data_4 )  :: data
-     End Function get_Y
-!
   End Interface
 !
+!****************************************************************************************************
+!
+!****************************************************************************************************
+!
   Integer(KIND=ikind), Parameter, Dimension(*) :: ARRAY_SHAPE = [ CD_MAX_NUMBER_ENERGIES, CD_NUMBER_PARTICLES, CD_NUMBER_ORGANS, CD_NUMBER_GENDERS ]
+!
+!****************************************************************************************************
+!
+!****************************************************************************************************
 !
   Character(LEN=PLEN), Parameter, Dimension(CD_NUMBER_PARTICLES) :: Input_File_Name = [ "Neut", "Prot", "Deut", "Trit", "Heli", "Alph", "Li07", "Be09", "B_11", "C_12", &
                                                                                         "N_14", "O_16", "F_19", "Ne20", "Na23", "Mg24", "Al27", "Si28", "P_31", "S_32", &
@@ -403,6 +449,10 @@ Module coeff_data_mod
                                                                                         07014,  08016,  09019,  10020,  11023,  12024,  13027,  14028,  15031,  16032,  &
                                                                                         17035,  18040,  19039,  20040,  21045,  22048,  23051,  24052,  25055,  26056,  &
                                                                                         27059,  28059 ]
+!
+!****************************************************************************************************
+!
+!****************************************************************************************************
 !
   Character(LEN=OLEN), Parameter, Dimension(0:CD_NUMBER_ORGANS,CD_NUMBER_GENDERS) :: Organs = Reshape ( [ "Lens                ", &    !  0
                                                                                                           "Red bone marrow     ", &    !  1
@@ -463,6 +513,10 @@ Module coeff_data_mod
                                                                                                           "Spleen              ", &    ! 27
                                                                                                           "Thymus              "  &    ! 28
                                                                                                 ], [CD_NUMBER_ORGANS+1,CD_NUMBER_GENDERS] )
+!
+!****************************************************************************************************
+!
+!****************************************************************************************************
 !
   Character(LEN=6),    Parameter, Dimension(CD_NUMBER_GENDERS) :: Gender = [ "Male  ",  "Female" ]
 !

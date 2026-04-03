@@ -16,12 +16,15 @@ Contains
 !
 ! Allocate variables
 !
-    Allocate ( D_mean(CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
-    Allocate ( D_STD (CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
-    Allocate ( H_mean(CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
-    Allocate ( H_STD (CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
-    Allocate ( Y_mean(CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
-    Allocate ( Y_STD (CD%get_MAX_Number_Energies(),CD%get_Number_Particles(),CD%get_Number_Organs(),CD%get_Number_Genders()), source=0.0_rkind )
+    Allocate ( CD%number_energies (                               CD%get_Number_Particles()                                                  ), source=0_ikind   )
+    Allocate ( CD%Energy          ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles()                                                  ), source=0.0_rkind )
+!
+    Allocate ( D_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( D_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( H_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( H_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( Y_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( Y_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
 !
 ! Loop over all files
 !

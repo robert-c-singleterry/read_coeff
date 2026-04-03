@@ -184,36 +184,90 @@ Public functions
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose mean in pGy*cm^2
+- get_D_Mean ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): all the dose mean in pGy*cm^2
 - get_D_STD ( energy, particle, organ, gender )
    * energy   - ikind: the index into the energy dimension
    * particle - ikind: the index into the particle dimension
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose standard deviation
+- get_D_STD ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): all the dose standard deviation
 - get_H_Mean ( energy, particle, organ, gender )
    * energy   - ikind: the index into the energy dimension
    * particle - ikind: the index into the particle dimension
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose equivalent mean in pSv*cm^2 using Q(L)
+- get_H_Mean ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): the dose equivalent mean in pSv*cm^2 using Q(L)
 - get_H_STD ( energy, particle, organ, gender )
    * energy   - ikind: the index into the energy dimension
    * particle - ikind: the index into the particle dimension
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose equivalent standard deviation
+- get_H_STD ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): the dose equivalent standard deviation
 - get_Y_Mean ( energy, particle, organ, gender )
    * energy   - ikind: the index into the energy dimension
    * particle - ikind: the index into the particle dimension
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose equivalent mean in pSv*cm^2 using Q(y)
+- get_Y_Mean ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): all the dose equivalent mean in pSv*cm^2 using Q(y)
 - get_Y_STD ( energy, particle, organ, gender )
    * energy   - ikind: the index into the energy dimension
    * particle - ikind: the index into the particle dimension
    * organ    - ikind: the index into the organ dimension
    * gender   - ikind: the index into the gender dimension
    * Result   - rkind: the dose equivalent standard deviation
+- get_Y_STD ( )
+   * Result   - rkind,alloc,dimen(:,:,:,:): the dose equivalent standard deviation
+- get_D ( )
+   * Result   - (Statistical_Math_Data_4): the dose results in a statistical math format
+- get_H ( )
+   * Result   - (Statistical_Math_Data_4): the dose equivalent using Q(L) results in a statistical math format
+- get_Y ( )
+   * Result   - (Statistical_Math_Data_4): the dose equivalent using Q(y) results in a statistical math format
+- get_D_Reduced_E ( )
+   * Result   - (Statistical_Math_Data_3): The summation of D about Energy
+- get_H_Reduced_E ( )
+   * Result   - (Statistical_Math_Data_3): The summation of H about Energy
+- get_Y_Reduced_E ( )
+   * Result   - (Statistical_Math_Data_3): The summation of Y about Energy
+- get_D_Reduced_P ( )
+   * Result   - (Statistical_Math_Data_3): The summation of D about Particles
+- get_H_Reduced_P ( )
+   * Result   - (Statistical_Math_Data_3): The summation of H about Particles
+- get_Y_Reduced_P ( )
+   * Result   - (Statistical_Math_Data_3): The summation of Y about Particles
+- get_D_Reduced_O ( )
+   * Result   - (Statistical_Math_Data_3): The summation of D about Organs
+- get_H_Reduced_O ( )
+   * Result   - (Statistical_Math_Data_3): The summation of H about Organs
+- get_Y_Reduced_O ( )
+   * Result   - (Statistical_Math_Data_3): The summation of Y about Organs
+- get_D_Reduced_G ( )
+   * Result   - (Statistical_Math_Data_3): The summation of D about Gender
+- get_H_Reduced_G ( )
+   * Result   - (Statistical_Math_Data_3): The summation of H about Gender
+- get_Y_Reduced_G ( )
+   * Result   - (Statistical_Math_Data_3): The summation of Y about Gender
+- get_D_Reduced_EP ( )
+   * Result   - (Statistical_Math_Data_2): The summation of D about Energy and Particles
+- get_H_Reduced_EP ( )
+   * Result   - (Statistical_Math_Data_2): The summation of H about Energy and Particles
+- get_Y_Reduced_EP ( )
+   * Result   - (Statistical_Math_Data_2): The summation of Y about Energy and Particles
+- get_D_Reduced_EPO ( )
+   * Result   - (Statistical_Math_Data_1): The summation of D about Energy, Particles, and Organs
+- get_H_Reduced_EPO ( )
+   * Result   - (Statistical_Math_Data_1): The summation of H about Energy, Particles, and Organs
+- get_Y_Reduced_EPO ( )
+   * Result   - (Statistical_Math_Data_1): The summation of Y about Energy, Particles, and Organs
 
 Public subroutines
 - Get_Coeff_Data ( dir, debug )
@@ -235,23 +289,27 @@ Character(LEN=1024) :: dir
 Logical             :: debug = .false.
 Type ( Coeff_Data ) :: CD
 !
+! get the directory name of where the Sato coefficents are
+!
 Call CD%Get_Coeff_Data ( dir, debug )
 !
-ans = CD%Energy(10,CD%get_Particle_Index(ZAID=000001))
+energy = 10
+particle = CD%get_Particle_Index(ZAID=000001)
+ans = CD%Energy(energy,particle)
 !
 energy = 5
-particle = CD%get_Particle_Index ( ZAID=000001 )
+particle = CD%get_Particle_Index ( ZAID=001001 )
 organ = CD%get_Organ_Index ( "Red bone marrow" )
 gender = CD%get_Male_Index()
 !
-Call CD%D%get_mean ( energy, particle, organ, gender )
-Call CD%D%get_std  ( energy, particle, organ, gender )
+ans = CD%get_D_Mean ( energy, particle, organ, gender )
+ans = CD%get_S_STD  ( energy, particle, organ, gender )
 !
-Call CD%H%get_mean ( energy, particle, organ, gender )
-Call CD%H%get_std  ( energy, particle, organ, gender )
+ans = CD%get_H_Mean ( energy, particle, organ, gender )
+ans = CD%get_H_STD  ( energy, particle, organ, gender )
 !
-Call CD%Y%get_mean ( energy, particle, organ, gender )
-Call CD%Y%get_std  ( energy, particle, organ, gender )
+ans = CD%get_Y_Mean ( energy, particle, organ, gender )
+ans = CD%get_Y_STD  ( energy, particle, organ, gender )
 ```
 
 # Called Objects
@@ -268,4 +326,4 @@ No extra testing is needed.
 
 1. enumeration type for indexing
 2. make debug in Coeff_Data optional
-3. add cla to the test.f90 program
+3. make Get_Coeff_Data a function (used in MANY other projects)
