@@ -19,12 +19,18 @@ Contains
     Allocate ( CD%number_energies (                               CD%get_Number_Particles()                                                  ), source=0_ikind   )
     Allocate ( CD%Energy          ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles()                                                  ), source=0.0_rkind )
 !
+    If ( Allocated ( D_mean ) ) Deallocate ( D_mean )
+    If ( Allocated ( D_std  ) ) Deallocate ( D_std  )
+    If ( Allocated ( H_mean ) ) Deallocate ( H_mean )
+    If ( Allocated ( H_std  ) ) Deallocate ( H_std  )
+    If ( Allocated ( Y_mean ) ) Deallocate ( Y_mean )
+    If ( Allocated ( Y_std  ) ) Deallocate ( Y_std  )
     Allocate ( D_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
-    Allocate ( D_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( D_std              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
     Allocate ( H_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
-    Allocate ( H_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( H_std              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
     Allocate ( Y_mean             ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
-    Allocate ( Y_STD              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
+    Allocate ( Y_std              ( CD%get_MAX_Number_Energies(), CD%get_Number_Particles(), CD%get_Number_Organs(), CD%get_Number_Genders() ), source=0.0_rkind )
 !
 ! Loop over all files
 !
@@ -141,6 +147,10 @@ Contains
 !
     Call CD%Y%set_mean ( array=Y_mean, mean_shape=ARRAY_SHAPE )
     Call CD%Y%set_std  ( array=Y_std )
+!
+    Deallocate ( D_Mean, D_Std )
+    Deallocate ( H_Mean, H_Std )
+    Deallocate ( Y_Mean, Y_Std )
 !
   End Procedure Get_Coeff_Data
 !

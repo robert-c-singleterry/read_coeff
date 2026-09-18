@@ -189,6 +189,7 @@ G:   Do j = 1, CD%get_Number_Genders()
      Call CD%D%get_std  ( std  )
      Call data%set_mean ( mean, mean_shape=mean_shape )
      Call data%set_std  ( std                         )
+     Deallocate ( mean, std )
   End Procedure get_D
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -203,6 +204,7 @@ G:   Do j = 1, CD%get_Number_Genders()
      Call CD%H%get_std  ( std  )
      Call data%set_mean ( mean, mean_shape=mean_shape )
      Call data%set_std  ( std                         )
+     Deallocate ( mean, std )
   End Procedure get_H
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -217,6 +219,7 @@ G:   Do j = 1, CD%get_Number_Genders()
      Call CD%Y%get_std  ( std  )
      Call data%set_mean ( mean, mean_shape=mean_shape )
      Call data%set_std  ( std                         )
+     Deallocate ( mean, std )
   End Procedure get_Y
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
